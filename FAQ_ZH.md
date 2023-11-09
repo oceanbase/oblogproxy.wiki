@@ -20,6 +20,16 @@ libobcdc 对于 OceanBase 数据库的社区版和企业版有不同的实现，
 
 # 常见问题
 
+## oblogproxy 运行日志中出现 error ` Table 'oceanbase.__all_virtual_server_clog_stat' doesn't exist`
+
+oblogproxy 在接收到客户端请求后，在预检查阶段会查询对应集群的一些内部表，由于 OceanBase 从 3.x 到 4.x 有非常大的变化，其中用到的一些内部表在新版本中已经不存在了，因此才会出现这种错误。相关联的错误信息可能还有：
+```
+Failed to query observer:Table 'oceanbase.__all_virtual_server_clog_stat' doesn't exist, unexpected column count: 0
+Failed to check the existence of svr_min_log_timestamp column in __all_virtual_server_clog_stat, disable clog check
+```
+
+oblogproxy 在发现上述查询失败后，会跳过相应的检查，因此这一类 error 的信息可以忽略，该报错也不会影响实际的数据订阅。
+
 ## 客户端程序启动或重启后抛出异常，内容包含 `Duplication exist clientId: `
 
 上面已经提到，logproxy 在创建 logreader 时，一个客户端对应一个 logreader，而客户端以 client id 进行区分。因此，如果发现新接收到的 client id 与已有的 logreader 对应的 client id 重复，就会出现上述错误。出现这种错误的场景有以下几种：
