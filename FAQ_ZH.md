@@ -49,4 +49,4 @@ libobcdc 对于 OceanBase 数据库的社区版和企业版有不同的实现，
 
 具体的原因则需要查看 logproxy 和 logreader 进程的日志来进一步确认。
 
-由于其他应用程序有自己的业务逻辑，为了应用程序引入的其他因素，用户可以使用 logclient 的 demo 程序 [oblogclient-demo](https://github.com/oceanbase/oblogclient/releases/download/logclient-1.0.7/oblogclient-demo.zip) 来对 oblogproxy 的部署环境进行一个简单的验证，该程序会启动一个客户端订阅增量日志，并打印接收到所有数据，包括周期性的 heartbeat 和数据变动相关的 ddl、dml。
+由于其他应用程序有自己的业务逻辑，为了排除应用程序本身引入的其他因素，用户可以使用 logclient 的 demo 程序 [oblogclient-demo](https://github.com/oceanbase/oblogclient/releases/download/logclient-1.0.7/oblogclient-demo.zip) 来对 oblogproxy 的部署环境进行一个简单的验证，该程序会启动一个客户端订阅增量日志，并打印接收到所有数据，包括周期性的 heartbeat 和数据变动相关的 ddl、dml。
