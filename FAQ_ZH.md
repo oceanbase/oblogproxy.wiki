@@ -8,7 +8,7 @@ libobcdc 对于 OceanBase 数据库的社区版和企业版有不同的实现，
 
 ## oblogproxy 与 OceanBase 数据库有什么版本对应关系？
 
-由于 oblogproxy 集成了 libobcdc，而 libobcdc 只能保证向前兼容，因此对于新版本的 OceanBase 数据库，如果使用旧版本的 oblogproxy，可能会出现不适配的情况。具体的版本适配信息，请参考本项目的 [Releases](https://github.com/oceanbase/oblogproxy/releases) 页面。
+由于 oblogproxy 集成了 libobcdc，因此 oblogproxy 跟 libobcdc 一样区分企业版和社区版。同时由于 libobcdc 只能保证向前兼容，因此对于新版本的 OceanBase 数据库，如果使用旧版本的 oblogproxy，可能会出现不适配的情况。具体的版本适配信息，请参考本项目的 [Releases](https://github.com/oceanbase/oblogproxy/releases) 页面。
 
 ## logreader 是什么？跟 logproxy 是什么关系？
 
@@ -58,5 +58,7 @@ oblogproxy 在发现上述查询失败后，会跳过相应的检查，因此这
 - oblogproxy 与 OceanBase 集群间网络不稳定
 
 具体的原因则需要查看 logproxy 和 logreader 进程的日志来进一步确认。
+
+## 环境验证
 
 由于其他应用程序有自己的业务逻辑，为了排除应用程序本身引入的其他因素，用户可以使用 logclient 的 demo 程序 [oblogclient-demo](https://github.com/oceanbase/oblogclient/releases/download/logclient-1.0.7/oblogclient-demo.zip) 来对 oblogproxy 的部署环境进行一个简单的验证，该程序会启动一个客户端订阅增量日志，并打印接收到所有数据，包括周期性的 heartbeat 和数据变动相关的 ddl、dml。
