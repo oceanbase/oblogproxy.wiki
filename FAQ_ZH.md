@@ -10,6 +10,8 @@ libobcdc 对于 OceanBase 数据库的社区版和企业版有不同的实现，
 
 由于 oblogproxy 集成了 libobcdc，因此 oblogproxy 跟 libobcdc 一样区分企业版和社区版。同时由于 libobcdc 只能保证向前兼容，因此对于新版本的 OceanBase 数据库，如果使用旧版本的 oblogproxy，可能会出现不适配的情况。具体的版本适配信息，请参考本项目的 [Releases](https://github.com/oceanbase/oblogproxy/releases) 页面。
 
+*注：企业版 oblogproxy 并未开源，目前仅对公有云用户开放，其他的企业版 OceanBase 客户请使用 OMS。
+
 ## logreader 是什么？跟 logproxy 是什么关系？
 
 本项目在实际运行中，主要有两部分：
