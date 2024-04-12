@@ -63,4 +63,4 @@ oblogproxy 在发现上述查询失败后，会跳过相应的检查，因此这
 
 ## 环境验证
 
-由于其他应用程序有自己的业务逻辑，为了排除应用程序本身引入的其他因素，用户可以使用 logclient 的 demo 程序 [oblogclient-demo](https://github.com/oceanbase/oblogclient/releases/download/logclient-1.0.7/oblogclient-demo.zip) 来对 oblogproxy 的部署环境进行一个简单的验证，该程序会启动一个客户端订阅增量日志，并打印接收到所有数据，包括周期性的 heartbeat 和数据变动相关的 ddl、dml。
+由于其他应用程序有自己的业务逻辑，为了排除应用程序本身引入的其他因素，用户可以使用 logclient 的示例程序 [oblogclient-sample](https://github.com/oceanbase/oblogclient/blob/master/oblogclient-sample/README_CN.md) 来对 oblogproxy 的部署环境进行一个简单的验证，该程序会启动一个客户端订阅增量日志，并打印接收到所有数据，包括周期性的 heartbeat 和数据变动相关的 ddl、dml。
